@@ -20,7 +20,6 @@ class Person(TypedDict):
 TagInfo = {
     2: {"name": "Donald Trump", "color": "red", "kind": "interviewee"},
     1: {"name": "Leslie Stahl", "color": "blue", "kind": "interviewer"},
-    # 3: {"name": "Jeff", "color": "green", "kind": "interviewer"},
 }
 
 class FullTranscriptionUnit(TypedDict):
@@ -89,12 +88,11 @@ def run_quickstart() -> Transcription:
     diarization_config = speech.SpeakerDiarizationConfig(
         enable_speaker_diarization=True,
         min_speaker_count=2,
-        max_speaker_count=3,
+        max_speaker_count=4,
     )
 
     config = speech.RecognitionConfig(
         encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,
-        # sample_rate_hertz=16000,
         language_code="en-US",
         diarization_config=diarization_config,
     )
